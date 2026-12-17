@@ -1,0 +1,549 @@
+# Java name, console name, data value, rules. Made by tools/make_blockmap.py
+air air 0
+cave_air air 0
+void_air air 0
+stone stone 0
+granite stone 1
+polished_granite stone 2
+diorite stone 3
+polished_diorite stone 4
+andesite stone 5
+polished_andesite stone 6
+smooth_stone stone 0
+grass_block grass 0
+moss_block grass 0
+mycelium mycelium 0
+dirt dirt 0
+coarse_dirt dirt 1
+podzol dirt 2
+rooted_dirt dirt 0
+dirt_path grass_path 0
+farmland farmland 0 moisture=1:1 moisture=2:2 moisture=3:3 moisture=4:4 moisture=5:5 moisture=6:6 moisture=7:7
+cobblestone cobblestone 0
+mossy_cobblestone mossy_cobblestone 0
+sand sand 0
+red_sand sand 1
+gravel gravel 0
+clay clay 0
+bedrock bedrock 0
+obsidian obsidian 0
+netherrack netherrack 0
+soul_sand soul_sand 0
+glowstone glowstone 0
+shroomlight glowstone 0
+sea_lantern sea_lantern 0
+lantern sea_lantern 0
+soul_lantern sea_lantern 0
+end_stone end_stone 0
+end_stone_bricks end_bricks 0
+magma_block magma 0
+ice ice 0
+packed_ice packed_ice 0
+blue_ice blue_ice 0
+snow_block snow 0
+snow snow_layer 0 layers=2:1 layers=3:2 layers=4:3 layers=5:4 layers=6:5 layers=7:6 layers=8:7 late
+sponge sponge 0
+wet_sponge sponge 1
+bookshelf bookshelf 0
+tnt tnt 0
+slime_block slime 0
+hay_block hay_block 0 axis=x:4 axis=z:8
+bone_block bone_block 0 axis=x:4 axis=z:8
+melon melon_block 0
+pumpkin pumpkin 0
+carved_pumpkin carved_pumpkin 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3
+jack_o_lantern lit_pumpkin 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3
+netherite_block obsidian 0
+coal_block coal_block 0
+iron_block iron_block 0
+gold_block gold_block 0
+diamond_block diamond_block 0
+emerald_block emerald_block 0
+lapis_block lapis_block 0
+redstone_block redstone_block 0
+coal_ore coal_ore 0
+deepslate_coal_ore coal_ore 0
+iron_ore iron_ore 0
+deepslate_iron_ore iron_ore 0
+gold_ore gold_ore 0
+deepslate_gold_ore gold_ore 0
+diamond_ore diamond_ore 0
+deepslate_diamond_ore diamond_ore 0
+redstone_ore redstone_ore 0
+deepslate_redstone_ore redstone_ore 0
+lapis_ore lapis_ore 0
+deepslate_lapis_ore lapis_ore 0
+emerald_ore emerald_ore 0
+deepslate_emerald_ore emerald_ore 0
+nether_quartz_ore quartz_ore 0
+sandstone sandstone 0
+chiseled_sandstone sandstone 1
+cut_sandstone sandstone 2
+smooth_sandstone sandstone 2
+red_sandstone red_sandstone 0
+chiseled_red_sandstone red_sandstone 1
+cut_red_sandstone red_sandstone 2
+smooth_red_sandstone red_sandstone 2
+stone_bricks stonebrick 0
+mossy_stone_bricks stonebrick 1
+cracked_stone_bricks stonebrick 2
+chiseled_stone_bricks stonebrick 3
+bricks brick_block 0
+nether_bricks nether_brick 0
+red_nether_bricks red_nether_brick 0
+nether_wart_block nether_wart_block 0
+quartz_block quartz_block 0
+chiseled_quartz_block quartz_block 1
+quartz_pillar quartz_block 2 axis=x:1 axis=z:2
+smooth_quartz quartz_block 0
+prismarine prismarine 0
+prismarine_bricks prismarine 1
+dark_prismarine prismarine 2
+purpur_block purpur_block 0
+purpur_pillar purpur_pillar 0 axis=x:4 axis=z:8
+terracotta hardened_clay 0
+white_wool wool 0
+white_concrete concrete 0
+white_concrete_powder concrete_powder 0
+white_terracotta stained_hardened_clay 0
+white_stained_glass stained_glass 0
+white_stained_glass_pane stained_glass_pane 0
+white_carpet carpet 0 late
+white_glazed_terracotta white_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+orange_wool wool 1
+orange_concrete concrete 1
+orange_concrete_powder concrete_powder 1
+orange_terracotta stained_hardened_clay 1
+orange_stained_glass stained_glass 1
+orange_stained_glass_pane stained_glass_pane 1
+orange_carpet carpet 1 late
+orange_glazed_terracotta orange_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+magenta_wool wool 2
+magenta_concrete concrete 2
+magenta_concrete_powder concrete_powder 2
+magenta_terracotta stained_hardened_clay 2
+magenta_stained_glass stained_glass 2
+magenta_stained_glass_pane stained_glass_pane 2
+magenta_carpet carpet 2 late
+magenta_glazed_terracotta magenta_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+light_blue_wool wool 3
+light_blue_concrete concrete 3
+light_blue_concrete_powder concrete_powder 3
+light_blue_terracotta stained_hardened_clay 3
+light_blue_stained_glass stained_glass 3
+light_blue_stained_glass_pane stained_glass_pane 3
+light_blue_carpet carpet 3 late
+light_blue_glazed_terracotta light_blue_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+yellow_wool wool 4
+yellow_concrete concrete 4
+yellow_concrete_powder concrete_powder 4
+yellow_terracotta stained_hardened_clay 4
+yellow_stained_glass stained_glass 4
+yellow_stained_glass_pane stained_glass_pane 4
+yellow_carpet carpet 4 late
+yellow_glazed_terracotta yellow_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+lime_wool wool 5
+lime_concrete concrete 5
+lime_concrete_powder concrete_powder 5
+lime_terracotta stained_hardened_clay 5
+lime_stained_glass stained_glass 5
+lime_stained_glass_pane stained_glass_pane 5
+lime_carpet carpet 5 late
+lime_glazed_terracotta lime_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+pink_wool wool 6
+pink_concrete concrete 6
+pink_concrete_powder concrete_powder 6
+pink_terracotta stained_hardened_clay 6
+pink_stained_glass stained_glass 6
+pink_stained_glass_pane stained_glass_pane 6
+pink_carpet carpet 6 late
+pink_glazed_terracotta pink_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+gray_wool wool 7
+gray_concrete concrete 7
+gray_concrete_powder concrete_powder 7
+gray_terracotta stained_hardened_clay 7
+gray_stained_glass stained_glass 7
+gray_stained_glass_pane stained_glass_pane 7
+gray_carpet carpet 7 late
+gray_glazed_terracotta gray_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+light_gray_wool wool 8
+light_gray_concrete concrete 8
+light_gray_concrete_powder concrete_powder 8
+light_gray_terracotta stained_hardened_clay 8
+light_gray_stained_glass stained_glass 8
+light_gray_stained_glass_pane stained_glass_pane 8
+light_gray_carpet carpet 8 late
+light_gray_glazed_terracotta silver_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+cyan_wool wool 9
+cyan_concrete concrete 9
+cyan_concrete_powder concrete_powder 9
+cyan_terracotta stained_hardened_clay 9
+cyan_stained_glass stained_glass 9
+cyan_stained_glass_pane stained_glass_pane 9
+cyan_carpet carpet 9 late
+cyan_glazed_terracotta cyan_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+purple_wool wool 10
+purple_concrete concrete 10
+purple_concrete_powder concrete_powder 10
+purple_terracotta stained_hardened_clay 10
+purple_stained_glass stained_glass 10
+purple_stained_glass_pane stained_glass_pane 10
+purple_carpet carpet 10 late
+purple_glazed_terracotta purple_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+blue_wool wool 11
+blue_concrete concrete 11
+blue_concrete_powder concrete_powder 11
+blue_terracotta stained_hardened_clay 11
+blue_stained_glass stained_glass 11
+blue_stained_glass_pane stained_glass_pane 11
+blue_carpet carpet 11 late
+blue_glazed_terracotta blue_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+brown_wool wool 12
+brown_concrete concrete 12
+brown_concrete_powder concrete_powder 12
+brown_terracotta stained_hardened_clay 12
+brown_stained_glass stained_glass 12
+brown_stained_glass_pane stained_glass_pane 12
+brown_carpet carpet 12 late
+brown_glazed_terracotta brown_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+green_wool wool 13
+green_concrete concrete 13
+green_concrete_powder concrete_powder 13
+green_terracotta stained_hardened_clay 13
+green_stained_glass stained_glass 13
+green_stained_glass_pane stained_glass_pane 13
+green_carpet carpet 13 late
+green_glazed_terracotta green_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+red_wool wool 14
+red_concrete concrete 14
+red_concrete_powder concrete_powder 14
+red_terracotta stained_hardened_clay 14
+red_stained_glass stained_glass 14
+red_stained_glass_pane stained_glass_pane 14
+red_carpet carpet 14 late
+red_glazed_terracotta red_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+black_wool wool 15
+black_concrete concrete 15
+black_concrete_powder concrete_powder 15
+black_terracotta stained_hardened_clay 15
+black_stained_glass stained_glass 15
+black_stained_glass_pane stained_glass_pane 15
+black_carpet carpet 15 late
+black_glazed_terracotta black_glazed_terracotta 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+glass glass 0
+glass_pane glass_pane 0
+iron_bars iron_bars 0
+tinted_glass stained_glass 15
+oak_planks planks 0
+oak_log log 0 axis=x:4 axis=z:8
+oak_wood log 0 axis=x:4 axis=z:8
+stripped_oak_log log 0 axis=x:4 axis=z:8
+stripped_oak_wood log 0 axis=x:4 axis=z:8
+oak_leaves leaves 4
+oak_slab wooden_slab 0 type=top:8 type=double:0
+oak_stairs oak_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+oak_fence fence 0
+oak_fence_gate fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+oak_door wooden_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+oak_trapdoor trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+oak_pressure_plate wooden_pressure_plate 0 late
+oak_button wooden_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+oak_sapling sapling 0 late
+spruce_planks planks 1
+spruce_log log 1 axis=x:4 axis=z:8
+spruce_wood log 1 axis=x:4 axis=z:8
+stripped_spruce_log log 1 axis=x:4 axis=z:8
+stripped_spruce_wood log 1 axis=x:4 axis=z:8
+spruce_leaves leaves 5
+spruce_slab wooden_slab 1 type=top:8 type=double:0
+spruce_stairs spruce_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+spruce_fence spruce_fence 0
+spruce_fence_gate spruce_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+spruce_door spruce_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+spruce_trapdoor spruce_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+spruce_pressure_plate spruce_pressure_plate 0 late
+spruce_button spruce_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+spruce_sapling sapling 1 late
+birch_planks planks 2
+birch_log log 2 axis=x:4 axis=z:8
+birch_wood log 2 axis=x:4 axis=z:8
+stripped_birch_log log 2 axis=x:4 axis=z:8
+stripped_birch_wood log 2 axis=x:4 axis=z:8
+birch_leaves leaves 6
+birch_slab wooden_slab 2 type=top:8 type=double:0
+birch_stairs birch_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+birch_fence birch_fence 0
+birch_fence_gate birch_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+birch_door birch_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+birch_trapdoor birch_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+birch_pressure_plate birch_pressure_plate 0 late
+birch_button birch_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+birch_sapling sapling 2 late
+jungle_planks planks 3
+jungle_log log 3 axis=x:4 axis=z:8
+jungle_wood log 3 axis=x:4 axis=z:8
+stripped_jungle_log log 3 axis=x:4 axis=z:8
+stripped_jungle_wood log 3 axis=x:4 axis=z:8
+jungle_leaves leaves 7
+jungle_slab wooden_slab 3 type=top:8 type=double:0
+jungle_stairs jungle_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+jungle_fence jungle_fence 0
+jungle_fence_gate jungle_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+jungle_door jungle_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+jungle_trapdoor jungle_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+jungle_pressure_plate jungle_pressure_plate 0 late
+jungle_button jungle_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+jungle_sapling sapling 3 late
+acacia_planks planks 4
+acacia_log log2 0 axis=x:4 axis=z:8
+acacia_wood log2 0 axis=x:4 axis=z:8
+stripped_acacia_log log2 0 axis=x:4 axis=z:8
+stripped_acacia_wood log2 0 axis=x:4 axis=z:8
+acacia_leaves leaves2 4
+acacia_slab wooden_slab 4 type=top:8 type=double:0
+acacia_stairs acacia_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+acacia_fence acacia_fence 0
+acacia_fence_gate acacia_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+acacia_door acacia_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+acacia_trapdoor acacia_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+acacia_pressure_plate acacia_pressure_plate 0 late
+acacia_button acacia_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+acacia_sapling sapling 4 late
+dark_oak_planks planks 5
+dark_oak_log log2 1 axis=x:4 axis=z:8
+dark_oak_wood log2 1 axis=x:4 axis=z:8
+stripped_dark_oak_log log2 1 axis=x:4 axis=z:8
+stripped_dark_oak_wood log2 1 axis=x:4 axis=z:8
+dark_oak_leaves leaves2 5
+dark_oak_slab wooden_slab 5 type=top:8 type=double:0
+dark_oak_stairs dark_oak_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+dark_oak_fence dark_oak_fence 0
+dark_oak_fence_gate dark_oak_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+dark_oak_door dark_oak_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+dark_oak_trapdoor dark_oak_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+dark_oak_pressure_plate dark_oak_pressure_plate 0 late
+dark_oak_button dark_oak_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+dark_oak_sapling sapling 5 late
+cherry_planks planks 2
+cherry_log log 2 axis=x:4 axis=z:8
+cherry_wood log 2 axis=x:4 axis=z:8
+stripped_cherry_log log 2 axis=x:4 axis=z:8
+stripped_cherry_wood log 2 axis=x:4 axis=z:8
+cherry_leaves leaves 6
+cherry_slab wooden_slab 2 type=top:8 type=double:0
+cherry_stairs birch_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+cherry_fence birch_fence 0
+cherry_fence_gate birch_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+cherry_door birch_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+cherry_trapdoor birch_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+cherry_pressure_plate birch_pressure_plate 0 late
+cherry_button birch_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+cherry_sapling sapling 2 late
+mangrove_planks planks 5
+mangrove_log log2 1 axis=x:4 axis=z:8
+mangrove_wood log2 1 axis=x:4 axis=z:8
+stripped_mangrove_log log2 1 axis=x:4 axis=z:8
+stripped_mangrove_wood log2 1 axis=x:4 axis=z:8
+mangrove_leaves leaves2 5
+mangrove_slab wooden_slab 5 type=top:8 type=double:0
+mangrove_stairs dark_oak_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+mangrove_fence dark_oak_fence 0
+mangrove_fence_gate dark_oak_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+mangrove_door dark_oak_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+mangrove_trapdoor dark_oak_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+mangrove_pressure_plate dark_oak_pressure_plate 0 late
+mangrove_button dark_oak_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+mangrove_sapling sapling 5 late
+bamboo_planks planks 3
+bamboo_log log 3 axis=x:4 axis=z:8
+bamboo_wood log 3 axis=x:4 axis=z:8
+stripped_bamboo_log log 3 axis=x:4 axis=z:8
+stripped_bamboo_wood log 3 axis=x:4 axis=z:8
+bamboo_leaves leaves 7
+bamboo_slab wooden_slab 3 type=top:8 type=double:0
+bamboo_stairs jungle_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+bamboo_fence jungle_fence 0
+bamboo_fence_gate jungle_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+bamboo_door jungle_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+bamboo_trapdoor jungle_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+bamboo_pressure_plate jungle_pressure_plate 0 late
+bamboo_button jungle_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+bamboo_sapling sapling 3 late
+crimson_planks planks 5
+crimson_log log2 1 axis=x:4 axis=z:8
+crimson_wood log2 1 axis=x:4 axis=z:8
+stripped_crimson_log log2 1 axis=x:4 axis=z:8
+stripped_crimson_wood log2 1 axis=x:4 axis=z:8
+crimson_leaves leaves2 5
+crimson_slab wooden_slab 5 type=top:8 type=double:0
+crimson_stairs dark_oak_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+crimson_fence dark_oak_fence 0
+crimson_fence_gate dark_oak_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+crimson_door dark_oak_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+crimson_trapdoor dark_oak_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+crimson_pressure_plate dark_oak_pressure_plate 0 late
+crimson_button dark_oak_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+crimson_sapling sapling 5 late
+warped_planks planks 4
+warped_log log2 0 axis=x:4 axis=z:8
+warped_wood log2 0 axis=x:4 axis=z:8
+stripped_warped_log log2 0 axis=x:4 axis=z:8
+stripped_warped_wood log2 0 axis=x:4 axis=z:8
+warped_leaves leaves2 4
+warped_slab wooden_slab 4 type=top:8 type=double:0
+warped_stairs acacia_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+warped_fence acacia_fence 0
+warped_fence_gate acacia_fence_gate 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 open=true:4 late
+warped_door acacia_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+warped_trapdoor acacia_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+warped_pressure_plate acacia_pressure_plate 0 late
+warped_button acacia_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+warped_sapling sapling 4 late
+stone_slab stone_slab 0 type=top:8
+sandstone_slab stone_slab 1 type=top:8
+cobblestone_slab stone_slab 3 type=top:8
+brick_slab stone_slab 4 type=top:8
+stone_brick_slab stone_slab 5 type=top:8
+nether_brick_slab stone_slab 6 type=top:8
+quartz_slab stone_slab 7 type=top:8
+smooth_stone_slab stone_slab 0 type=top:8
+smooth_sandstone_slab stone_slab 1 type=top:8
+smooth_quartz_slab stone_slab 7 type=top:8
+cut_sandstone_slab stone_slab 1 type=top:8
+andesite_slab stone_slab 0 type=top:8
+diorite_slab stone_slab 0 type=top:8
+granite_slab stone_slab 0 type=top:8
+polished_andesite_slab stone_slab 0 type=top:8
+polished_diorite_slab stone_slab 0 type=top:8
+polished_granite_slab stone_slab 0 type=top:8
+mossy_cobblestone_slab stone_slab 3 type=top:8
+mossy_stone_brick_slab stone_slab 5 type=top:8
+red_nether_brick_slab stone_slab 6 type=top:8
+end_stone_brick_slab stone_slab 5 type=top:8
+red_sandstone_slab stone_slab2 0 type=top:8
+cut_red_sandstone_slab stone_slab2 0 type=top:8
+smooth_red_sandstone_slab stone_slab2 0 type=top:8
+purpur_slab purpur_slab 0 type=top:8
+prismarine_slab prismarine_slab 0 type=top:8
+prismarine_brick_slab prismarine_slab 0 type=top:8
+dark_prismarine_slab prismarine_slab 0 type=top:8
+cobblestone_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+stone_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+mossy_cobblestone_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+andesite_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+diorite_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+granite_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+polished_andesite_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+polished_diorite_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+polished_granite_stairs stone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+stone_brick_stairs stone_brick_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+mossy_stone_brick_stairs stone_brick_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+end_stone_brick_stairs stone_brick_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+brick_stairs brick_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+nether_brick_stairs nether_brick_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+red_nether_brick_stairs nether_brick_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+sandstone_stairs sandstone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+smooth_sandstone_stairs sandstone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+red_sandstone_stairs red_sandstone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+smooth_red_sandstone_stairs red_sandstone_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+quartz_stairs quartz_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+smooth_quartz_stairs quartz_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+purpur_stairs purpur_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+prismarine_stairs prismarine_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+prismarine_brick_stairs prismarine_bricks_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+dark_prismarine_stairs dark_prismarine_stairs 0 facing=east:0 facing=west:1 facing=south:2 facing=north:3 half=top:4
+cobblestone_wall cobblestone_wall 0
+mossy_cobblestone_wall cobblestone_wall 1
+nether_brick_fence nether_brick_fence 0
+iron_door iron_door 0 half=lower&facing=east:0 half=lower&facing=south:1 half=lower&facing=west:2 half=lower&facing=north:3 half=lower&open=true:4 half=upper:8 half=upper&hinge=right:1 half=upper&powered=true:2 late
+iron_trapdoor iron_trapdoor 0 facing=north:0 facing=south:1 facing=west:2 facing=east:3 open=true:4 half=top:8 late
+stone_pressure_plate stone_pressure_plate 0 late
+stone_button stone_button 0 face=floor:5 face=wall&facing=east:1 face=wall&facing=west:2 face=wall&facing=south:3 face=wall&facing=north:4 late
+water flowing_water 0 level=1:1 level=2:2 level=3:3 level=4:4 level=5:5 level=6:6 level=7:7
+lava flowing_lava 0 level=1:1 level=2:2 level=3:3 level=4:4 level=5:5 level=6:6 level=7:7
+wheat wheat 0 age=1:1 age=2:2 age=3:3 age=4:4 age=5:5 age=6:6 age=7:7 late
+carrots carrots 0 age=1:1 age=2:2 age=3:3 age=4:4 age=5:5 age=6:6 age=7:7 late
+potatoes potatoes 0 age=1:1 age=2:2 age=3:3 age=4:4 age=5:5 age=6:6 age=7:7 late
+beetroots beetroots 0 age=1:1 age=2:2 age=3:3 late
+short_grass tallgrass 1 late
+grass tallgrass 1 late
+fern tallgrass 2 late
+tall_grass double_plant 2 half=upper:8 late
+large_fern double_plant 3 half=upper:8 late
+sunflower double_plant 0 half=upper:8 late
+lilac double_plant 1 half=upper:8 late
+rose_bush double_plant 4 half=upper:8 late
+peony double_plant 5 half=upper:8 late
+dandelion yellow_flower 0 late
+poppy red_flower 0 late
+blue_orchid red_flower 1 late
+allium red_flower 2 late
+azure_bluet red_flower 3 late
+red_tulip red_flower 4 late
+orange_tulip red_flower 5 late
+white_tulip red_flower 6 late
+pink_tulip red_flower 7 late
+oxeye_daisy red_flower 8 late
+dead_bush deadbush 0 late
+brown_mushroom brown_mushroom 0 late
+red_mushroom red_mushroom 0 late
+lily_pad waterlily 0 late
+vine vine 0 south=true:1 west=true:2 north=true:4 east=true:8 late
+cactus cactus 0 late
+sugar_cane reeds 0 late
+cobweb web 0 late
+torch torch 5 late
+wall_torch torch 0 facing=east:1 facing=west:2 facing=south:3 facing=north:4 late
+redstone_torch redstone_torch 5 late
+redstone_wall_torch redstone_torch 0 facing=east:1 facing=west:2 facing=south:3 facing=north:4 late
+ladder ladder 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5 late
+crafting_table crafting_table 0
+stonecutter crafting_table 0
+loom crafting_table 0
+cartography_table crafting_table 0
+fletching_table crafting_table 0
+smithing_table crafting_table 0
+furnace furnace 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+smoker furnace 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+blast_furnace furnace 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+chest chest 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+trapped_chest trapped_chest 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+barrel chest 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+ender_chest ender_chest 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+dispenser dispenser 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+dropper dropper 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+hopper hopper 0
+enchanting_table enchanting_table 0
+anvil anvil 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3
+chipped_anvil anvil 0 facing=south:4 facing=west:5 facing=north:6 facing=east:7
+damaged_anvil anvil 0 facing=south:8 facing=west:9 facing=north:10 facing=east:11
+brewing_stand brewing_stand 0 has_bottle_0=true:1 has_bottle_1=true:2 has_bottle_2=true:4
+cauldron cauldron 0
+jukebox jukebox 0
+note_block noteblock 0
+beacon beacon 0
+white_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+orange_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+magenta_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+light_blue_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+yellow_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+lime_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+pink_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+gray_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+light_gray_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+cyan_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+purple_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+blue_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+brown_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+green_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+red_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+black_bed bed 0 facing=south:0 facing=west:1 facing=north:2 facing=east:3 part=head:8
+brown_mushroom_block brown_mushroom_block 14
+red_mushroom_block red_mushroom_block 14
+mushroom_stem brown_mushroom_block 15
+flower_pot flower_pot 0 late
+end_rod end_rod 0
+campfire furnace 0 facing=north:2 facing=south:3 facing=west:4 facing=east:5
+composter cauldron 0
+bell iron_block 0
+grindstone stone_slab 0

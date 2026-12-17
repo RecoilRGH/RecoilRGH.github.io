@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrizmMC Schematic Porter</title>
+  <meta name="description" content="Convert Java Edition schematics into builds the PrizmMC menu can place on Minecraft Xbox 360 Edition.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand">PrizmMC</p>
+      <h1>Schematic Porter</h1>
+      <p class="lead">Turn a Java Edition build into a file the PrizmMC menu can place on Minecraft Xbox 360 Edition.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".litematic,.schem,.nbt">
+        <span class="drop-title">Drop a schematic here or click to choose one</span>
+        <span class="drop-sub">.litematic (Litematica), .schem (WorldEdit) or .nbt (structure block)</span>
+      </label>
+      <p class="hint">The file never leaves your computer. All the work happens in this page.</p>
+      <p class="status" id="status" hidden></p>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <div class="result-head">
+        <h2 id="result-name"></h2>
+        <span class="tag" id="result-format"></span>
+      </div>
+
+      <div class="stats">
+        <div><span class="stat-label">Size</span><span class="stat" id="stat-size"></span></div>
+        <div><span class="stat-label">Blocks</span><span class="stat" id="stat-blocks"></span></div>
+        <div><span class="stat-label">Block types</span><span class="stat" id="stat-types"></span></div>
+        <div><span class="stat-label">Ported as is</span><span class="stat" id="stat-exact"></span></div>
+      </div>
+
+      <div class="problems" id="problems" hidden>
+        <h3>This build is too big for the console</h3>
+        <ul id="problem-list"></ul>
+      </div>
+
+      <figure class="preview" id="preview">
+        <canvas id="canvas"></canvas>
+        <figcaption>Top view, north at the top</figcaption>
+      </figure>
+
+      <ul class="notes" id="notes"></ul>
+
+      <div id="changes" hidden>
+        <h3>Blocks changed for the console</h3>
+        <table>
+          <thead>
+            <tr><th>Java block</th><th>On the console</th><th class="num">Count</th></tr>
+          </thead>
+          <tbody id="change-rows"></tbody>
+        </table>
+      </div>
+
+      <form class="save" id="save">
+        <label for="name">File name</label>
+        <div class="save-row">
+          <input id="name" maxlength="24" spellcheck="false" autocomplete="off" required pattern="[a-z0-9_]+">
+          <span class="ext">.litematic</span>
+          <button type="submit" id="download">Download for Xbox 360</button>
+        </div>
+        <p class="hint">Lowercase letters, numbers and underscores, up to 24 characters. Long names fail to copy to the console.</p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Putting it on the console</h2>
+      <ol class="steps">
+        <li>
+          <strong>Get the block list once.</strong>
+          It tells the menu which console block to use for each Java block. Download it again when this page changes.
+          <a class="button ghost" href="blocks.map" download>Download blocks.map</a>
+        </li>
+        <li>
+          <strong>Copy both files</strong> to <code>HDD:\Prizm\MC\Schematics\</code> on the console, the
+          <code>.litematic</code> and <code>blocks.map</code> side by side. The menu lists up to 16 builds.
+        </li>
+        <li>
+          <strong>Place it in game.</strong> Load a creative world as the host, open the menu with
+          <kbd>LT</kbd> + <kbd>D-Pad Up</kbd> and go to <em>Player &rsaquo; Schematics</em>. Choose
+          <em>Refresh List</em>, pick the file, <em>Load</em>, check it with <em>Show Preview</em>, then <em>Place Build</em>.
+        </li>
+      </ol>
+      <p class="hint">Chests, signs and banners are placed empty: their contents and text are not carried over.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Not affiliated with Mojang or Microsoft.</p>
+  </footer>
+</body>
+</html>
