@@ -2,6 +2,7 @@ import { Kind, loadBlockMap } from './blockmap.js';
 import { Limits, port } from './convert.js';
 import { readSchematic, writeLitematic } from './formats.js';
 import { drawTopDown } from './preview.js';
+import { setupTextures } from './textures.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -170,4 +171,18 @@ function setup() {
   blockMap.catch((error) => setStatus(error.message, true));
 }
 
+function setupTabs() {
+  const tabs = document.querySelectorAll('#tabs .tab');
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      for (const other of tabs) {
+        other.classList.toggle('on', other === tab);
+        $(`tab-${other.dataset.tab}`).hidden = other !== tab;
+      }
+    });
+  }
+}
+
 setup();
+setupTextures();
+setupTabs();

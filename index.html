@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PrizmMC Schematic Porter</title>
+  <title>PrizmMC Porter</title>
   <meta name="description" content="Convert Java Edition schematics into builds the PrizmMC menu can place on Minecraft Xbox 360 Edition.">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
@@ -12,12 +12,17 @@
   <header class="top">
     <div class="wrap">
       <p class="brand">PrizmMC</p>
-      <h1>Schematic Porter</h1>
-      <p class="lead">Turn a Java Edition build into a file the PrizmMC menu can place on Minecraft Xbox 360 Edition.</p>
+      <h1>Porter</h1>
+      <p class="lead">Turn Java Edition builds and texture packs into files the PrizmMC menu can use on Minecraft Xbox 360 Edition.</p>
     </div>
   </header>
 
-  <main class="wrap">
+  <nav class="wrap tabs" id="tabs">
+    <button type="button" class="tab on" data-tab="schem">Schematics</button>
+    <button type="button" class="tab" data-tab="textures">Textures</button>
+  </nav>
+
+  <main class="wrap" id="tab-schem">
     <section class="card">
       <label class="drop" id="drop">
         <input type="file" id="file" accept=".litematic,.schem,.nbt">
@@ -99,6 +104,63 @@
         </li>
       </ol>
       <p class="hint">Chests, signs and banners are placed empty: their contents and text are not carried over.</p>
+    </section>
+  </main>
+
+  <main class="wrap" id="tab-textures" hidden>
+    <section class="card">
+      <label class="drop" id="tex-drop">
+        <input type="file" id="tex-file" accept=".zip,.jar">
+        <span class="drop-title">Drop a Java texture pack .zip here or click to choose one</span>
+        <span class="drop-sub">Any pack with a textures/block folder, from the newest versions back to the oldest</span>
+      </label>
+      <p class="hint">Unzipped? <label class="link"><input type="file" id="tex-folder" webkitdirectory hidden>Choose the pack's folder</label> instead.</p>
+      <ul class="limits">
+        <li><strong>Block textures</strong> only: the world's blocks, plants and crops</li>
+        <li>Every picture is shrunk or stretched to <strong>32 &times; 32</strong>, so 16x to 128x packs all work</li>
+        <li>Mobs, items, the HUD and menus are <strong>not</strong> ported by this page</li>
+      </ul>
+      <p class="hint">The file never leaves your computer. All the work happens in this page. Only use packs you have the right to use, and do not share files made from other people's work.</p>
+      <p class="status" id="tex-status" hidden></p>
+    </section>
+
+    <section class="card" id="tex-result" hidden>
+      <div class="result-head">
+        <h2 id="tex-name"></h2>
+        <span class="tag">Faithful.raw</span>
+      </div>
+
+      <div class="stats">
+        <div><span class="stat-label">Blocks ported</span><span class="stat" id="tex-stat-done"></span></div>
+        <div><span class="stat-label">Pack picture size</span><span class="stat" id="tex-stat-size"></span></div>
+        <div><span class="stat-label">Left as the game's</span><span class="stat" id="tex-stat-missing"></span></div>
+      </div>
+
+      <figure class="preview">
+        <canvas id="tex-canvas" class="tex-sheet"></canvas>
+        <figcaption>What the console will draw. Dark squares keep the game's own picture.</figcaption>
+      </figure>
+
+      <details id="tex-missing-box" hidden>
+        <summary>Blocks this pack has no picture for</summary>
+        <ul class="missing" id="tex-missing"></ul>
+      </details>
+
+      <div class="save">
+        <div class="save-row">
+          <button type="button" id="tex-save">Download Faithful.raw</button>
+        </div>
+        <p class="hint">The name has to stay <code>Faithful.raw</code>, the menu only looks for that one.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Putting it on the console</h2>
+      <ol class="steps">
+        <li><strong>Copy the file</strong> to <code>HDD:\Prizm\MC\Textures\Ported\Faithful\Faithful.raw</code> on the console, making the folders if they are not there. It replaces any pack you put there before.</li>
+        <li><strong>Turn it on in game.</strong> Open the menu, go to <em>Weather &rsaquo; Textures &rsaquo; Ported Packs</em> and switch <em>Faithful Textures</em> on.</li>
+      </ol>
+      <p class="hint">Squares the pack has no picture for show the game's own, so a pack with gaps still works.</p>
     </section>
   </main>
 
