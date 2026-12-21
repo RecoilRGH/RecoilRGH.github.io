@@ -449,3 +449,17 @@ kbd {
   font-size: 12px;
   color: var(--muted);
 }
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+canvas.pixel {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}

@@ -3,6 +3,7 @@ import { Limits, port } from './convert.js';
 import { readSchematic, writeLitematic } from './formats.js';
 import { drawTopDown } from './preview.js';
 import { setupTextures } from './textures.js?v=1.4';
+import { setupPixelArt } from './pixelart.js?v=1.5';
 
 const $ = (id) => document.getElementById(id);
 
@@ -185,4 +186,5 @@ function setupTabs() {
 
 setup();
 setupTextures();
+setupPixelArt();
 setupTabs();

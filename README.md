@@ -55,3 +55,5 @@ Not affiliated with Mojang or Microsoft.
 ## Textures tab
 
 Drop a Java texture pack `.zip` (or pick its unzipped folder), name it, and download `<name>.zip`. Unzip it and copy the `<name>` folder into `HDD:\Prizm\MC\Textures\Ported\` on the console, then choose it under **Weather > Textures > Ported Packs > Texture Pack** and switch **Use Pack** on. Each pack is a folder there; the page makes one holding `Blocks.raw`, `Entities.pak` and `HUD.bin`. Blocks go in `Blocks.raw`; mobs, animals, chests, boats, paintings and item pictures go in `Entities.pak`. Hearts, food, the armor bar, hotbar, XP bar, bubbles and worn armor go in `HUD.bin`. Old pack names (`textures/blocks`, `textures/items`, `gui/icons.png`, `models/armor`) are understood. Menu screens and (for 1.13 and newer packs) particles are not ported. Anything the pack does not cover keeps the game's own picture.
+
+The Pixel Art tab turns a picture into a `.litematic` made of concrete, wool and terracotta.

@@ -6,7 +6,7 @@
   <title>PrizmMC Porter</title>
   <meta name="description" content="Convert Java Edition schematics into builds the PrizmMC menu can place on Minecraft Xbox 360 Edition.">
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/app.js?v=1.4"></script>
+  <script type="module" src="js/app.js?v=1.5"></script>
 </head>
 <body>
   <header class="top">
@@ -20,6 +20,7 @@
   <nav class="wrap tabs" id="tabs">
     <button type="button" class="tab on" data-tab="schem">Schematics</button>
     <button type="button" class="tab" data-tab="textures">Textures</button>
+    <button type="button" class="tab" data-tab="pixel">Pixel Art</button>
   </nav>
 
   <main class="wrap" id="tab-schem">
@@ -182,6 +183,60 @@
         <li><strong>Pick it in game.</strong> Open the menu, go to <em>Weather &rsaquo; Textures &rsaquo; Ported Packs</em>, choose <em>Refresh Packs</em>, pick your pack under <em>Texture Pack</em> and switch <em>Use Pack</em> on. Changing the pack while it is on reloads it.</li>
       </ol>
       <p class="hint">Squares the pack has no picture for show the game's own, so a pack with gaps still works.</p>
+    </section>
+  </main>
+
+  <main class="wrap" id="tab-pixel" hidden>
+    <section class="card">
+      <label class="drop" id="pix-drop">
+        <input type="file" id="pix-file" accept="image/*">
+        <span class="drop-title">Drop a picture here or click to choose one</span>
+        <span class="drop-sub">PNG, JPG, GIF or WebP</span>
+      </label>
+      <div class="options">
+        <label>Width <strong id="pix-width-value">64</strong> blocks
+          <input type="range" id="pix-width" min="16" max="256" step="8" value="64"></label>
+        <label>Built as
+          <select id="pix-layout">
+            <option value="wall">a standing wall</option>
+            <option value="floor">flat on the ground</option>
+          </select></label>
+        <label><input type="checkbox" id="pix-concrete" checked> Concrete</label>
+        <label><input type="checkbox" id="pix-wool" checked> Wool</label>
+        <label><input type="checkbox" id="pix-terracotta" checked> Terracotta</label>
+        <label><input type="checkbox" id="pix-dither"> Blend colours (better for photos)</label>
+      </div>
+      <p class="hint">The picture never leaves your computer. Only use pictures you have the right to use.</p>
+      <p class="status" id="pix-status" hidden></p>
+    </section>
+
+    <section class="card" id="pix-result" hidden>
+      <div class="stats">
+        <div><span class="stat-label">Size</span><span class="stat" id="pix-stat-size"></span></div>
+        <div><span class="stat-label">Blocks</span><span class="stat" id="pix-stat-blocks"></span></div>
+        <div><span class="stat-label">Block types</span><span class="stat" id="pix-stat-types"></span></div>
+      </div>
+      <figure class="preview">
+        <canvas id="pix-canvas" class="pixel"></canvas>
+        <figcaption>One square is one block. Colours in game will be close, not exact.</figcaption>
+      </figure>
+      <form class="save" id="pix-save">
+        <label for="pix-name">File name</label>
+        <div class="save-row">
+          <input id="pix-name" maxlength="24" spellcheck="false" autocomplete="off" required pattern="[a-z0-9_]+">
+          <span class="ext">.litematic</span>
+          <button type="submit">Download for Xbox 360</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Putting it on the console</h2>
+      <ol class="steps">
+        <li><strong>Copy the file</strong> to <code>HDD:\Prizm\MC\Schematics\</code>, next to <a href="blocks.map" download>blocks.map</a>.</li>
+        <li><strong>Load it in game</strong> under <em>Player &rsaquo; Schematics</em>, then <em>Place Build</em> in creative, or <em>Ghost Build</em> to place it by hand.</li>
+        <li><strong>For a wall,</strong> face north with <em>Rotate</em> at 0 degrees so it reads the right way round. Facing east use 90, south 180, west 270.</li>
+      </ol>
     </section>
   </main>
 
