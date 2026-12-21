@@ -131,6 +131,7 @@ async function convert(name, paths, read) {
 
   const side = Math.max(...[...pictures.values()].map((p) => p.w));
   $('tex-name').textContent = name;
+  $('tex-pack-name').value = packName(name);
   $('tex-stat-done').textContent = `${result.replaced} of ${result.named}`;
   $('tex-stat-size').textContent = `${side} px`;
   $('tex-stat-missing').textContent = String(result.missing.length);
@@ -161,12 +162,84 @@ async function openFiles(files) {
   }
 }
 
-function download() {
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+async function deflateRaw(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+// A zip holding one file, so the pack's folder comes out of the archive with the right name.
+export async function makeZip(path, data) {
+  const name = new TextEncoder().encode(path);
+  const packed = await deflateRaw(data);
+  const crc = crc32(data);
+  const local = 30 + name.length;
+  const central = 46 + name.length;
+  const out = new Uint8Array(local + packed.length + central + 22);
+  const view = new DataView(out.buffer);
+  view.setUint32(0, 0x04034b50, true);
+  view.setUint16(4, 20, true);
+  view.setUint16(8, 8, true);
+  view.setUint16(12, 33, true);
+  view.setUint32(14, crc, true);
+  view.setUint32(18, packed.length, true);
+  view.setUint32(22, data.length, true);
+  view.setUint16(26, name.length, true);
+  out.set(name, 30);
+  out.set(packed, local);
+  const c = local + packed.length;
+  view.setUint32(c, 0x02014b50, true);
+  view.setUint16(c + 4, 20, true);
+  view.setUint16(c + 6, 20, true);
+  view.setUint16(c + 10, 8, true);
+  view.setUint16(c + 14, 33, true);
+  view.setUint32(c + 16, crc, true);
+  view.setUint32(c + 20, packed.length, true);
+  view.setUint32(c + 24, data.length, true);
+  view.setUint16(c + 28, name.length, true);
+  out.set(name, c + 46);
+  const e = c + central;
+  view.setUint32(e, 0x06054b50, true);
+  view.setUint16(e + 8, 1, true);
+  view.setUint16(e + 10, 1, true);
+  view.setUint32(e + 12, central, true);
+  view.setUint32(e + 16, c, true);
+  return out;
+}
+
+export function packName(text) {
+  return text.replace(/[^A-Za-z0-9_\- ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+}
+
+async function download(event) {
+  event.preventDefault();
   if (!output) return;
-  const url = URL.createObjectURL(new Blob([output], { type: 'application/octet-stream' }));
+  const name = packName($('tex-pack-name').value);
+  if (!name) {
+    setStatus('Give the pack a name first.', true);
+    return;
+  }
+  setStatus('');
+  const zip = await makeZip(`${name}/Blocks.raw`, output);
+  const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Faithful.raw';
+  link.download = `${name}.zip`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -188,5 +261,5 @@ export function setupTextures() {
     e.preventDefault();
     openFiles(e.dataTransfer.files);
   });
-  $('tex-save').addEventListener('click', download);
+  $('tex-save').addEventListener('submit', download);
 }

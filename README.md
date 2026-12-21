@@ -54,4 +54,4 @@ Not affiliated with Mojang or Microsoft.
 
 ## Textures tab
 
-Drop a Java texture pack `.zip` (or pick its unzipped folder) and download `Faithful.raw`. Copy it to `HDD:\Prizm\MC\Textures\Ported\Faithful\Faithful.raw` and switch on **Weather > Textures > Ported Packs > Faithful Textures** in the menu. Block pictures only, from any pack version (old `textures/blocks` names are understood); mobs, items, the HUD and menus are not ported. Squares the pack does not cover keep the game's own picture.
+Drop a Java texture pack `.zip` (or pick its unzipped folder), name it, and download `<name>.zip`. Unzip it and copy the `<name>` folder into `HDD:\Prizm\MC\Textures\Ported\` on the console, then choose it under **Weather > Textures > Ported Packs > Texture Pack** and switch **Use Pack** on. Each pack is a folder there; the page makes one holding `Blocks.raw`. Block pictures only, from any pack version (old `textures/blocks` names are understood); mobs, items, the HUD and menus are not ported. Squares the pack does not cover keep the game's own picture.

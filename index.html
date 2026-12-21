@@ -127,7 +127,7 @@
     <section class="card" id="tex-result" hidden>
       <div class="result-head">
         <h2 id="tex-name"></h2>
-        <span class="tag">Faithful.raw</span>
+        <span class="tag">Blocks.raw</span>
       </div>
 
       <div class="stats">
@@ -146,19 +146,21 @@
         <ul class="missing" id="tex-missing"></ul>
       </details>
 
-      <div class="save">
+      <form class="save" id="tex-save">
+        <label for="tex-pack-name">Pack name</label>
         <div class="save-row">
-          <button type="button" id="tex-save">Download Faithful.raw</button>
+          <input id="tex-pack-name" maxlength="24" spellcheck="false" autocomplete="off" required>
+          <button type="submit">Download for Xbox 360</button>
         </div>
-        <p class="hint">The name has to stay <code>Faithful.raw</code>, the menu only looks for that one.</p>
-      </div>
+        <p class="hint">This is the name the menu shows. Letters, numbers, spaces, dashes and underscores, up to 24 characters.</p>
+      </form>
     </section>
 
     <section class="card">
       <h2>Putting it on the console</h2>
       <ol class="steps">
-        <li><strong>Copy the file</strong> to <code>HDD:\Prizm\MC\Textures\Ported\Faithful\Faithful.raw</code> on the console, making the folders if they are not there. It replaces any pack you put there before.</li>
-        <li><strong>Turn it on in game.</strong> Open the menu, go to <em>Weather &rsaquo; Textures &rsaquo; Ported Packs</em> and switch <em>Faithful Textures</em> on.</li>
+        <li><strong>Unzip it</strong> and copy the folder, which has your pack's name, into <code>HDD:\Prizm\MC\Textures\Ported\</code> on the console. You can keep as many packs there as you like.</li>
+        <li><strong>Pick it in game.</strong> Open the menu, go to <em>Weather &rsaquo; Textures &rsaquo; Ported Packs</em>, choose <em>Refresh Packs</em>, pick your pack under <em>Texture Pack</em> and switch <em>Use Pack</em> on. Changing the pack while it is on reloads it.</li>
       </ol>
       <p class="hint">Squares the pack has no picture for show the game's own, so a pack with gaps still works.</p>
     </section>
