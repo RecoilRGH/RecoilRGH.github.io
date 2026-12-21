@@ -1,6 +1,5 @@
 import { ROWS } from './texrows.js';
 
-// The console's block atlas: 16 squares across and 34 down, each drawn at 32 x 32.
 export const TILE = 32;
 export const COLS = 16;
 export const ROW_COUNT = 34;
@@ -12,7 +11,6 @@ const COLORS = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'p
 const WOODS = [['oak', 'oak'], ['spruce', 'spruce'], ['birch', 'birch'], ['jungle', 'jungle'],
   ['acacia', 'acacia'], ['dark_oak', 'big_oak']];
 
-// Packs made before Minecraft 1.13 call their block pictures by other names. new name -> old names.
 const LEGACY = new Map();
 const add = (name, ...old) => LEGACY.set(name, old);
 
@@ -72,7 +70,6 @@ for (const pair of SINGLES) {
   add(name, old);
 }
 
-// Every picture name worth trying for a table entry, best first.
 export function candidates(name) {
   const base = name.replace(/~$/, '');
   const names = [base, ...(LEGACY.get(base) || [])];
@@ -81,7 +78,6 @@ export function candidates(name) {
   return names;
 }
 
-// Finds the block pictures inside a pack, given every path in it. Returns picture name -> path.
 const BLOCK_PATH = /(?:^|\/)textures\/blocks?\/([^/]+)\.png$/i;
 export function indexBlockPictures(paths) {
   const out = new Map();
@@ -92,7 +88,6 @@ export function indexBlockPictures(paths) {
   return out;
 }
 
-// Gives see-through pixels the colour of their neighbours so shrunk copies get no dark edges.
 function bleed(colour, alpha) {
   const count = TILE * TILE;
   let known = new Uint8Array(count);
@@ -125,7 +120,6 @@ function bleed(colour, alpha) {
   }
 }
 
-// One picture (RGBA, w x h, taller strips are animation frames) -> one 32 x 32 square, A R G B.
 export function tileFromRGBA(rgba, w, h, solid) {
   const height = Math.min(w, h);
   const colour = new Float32Array(TILE * TILE * 3);
@@ -156,8 +150,6 @@ export function tileFromRGBA(rgba, w, h, solid) {
   return out;
 }
 
-// find(name) -> { rgba, w, h } or null. A square the pack does not cover stays all zero: the plugin
-// then keeps the player's own copy of the game's picture, so none of the game's art is in the file.
 export function buildRaw(find) {
   const raw = new Uint8Array(RAW_SIZE);
   const missing = [];

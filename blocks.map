@@ -1,4 +1,3 @@
-# Java name, console name, data value, rules. Made by tools/make_blockmap.py
 air air 0
 cave_air air 0
 void_air air 0

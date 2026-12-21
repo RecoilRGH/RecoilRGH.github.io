@@ -2,7 +2,7 @@ import { Kind, loadBlockMap } from './blockmap.js';
 import { Limits, port } from './convert.js';
 import { readSchematic, writeLitematic } from './formats.js';
 import { drawTopDown } from './preview.js';
-import { setupTextures } from './textures.js';
+import { setupTextures } from './textures.js?v=1.4';
 
 const $ = (id) => document.getElementById(id);
 

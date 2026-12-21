@@ -1,5 +1,7 @@
 import { ROWS } from './texrows.js';
 import { COLS, ROW_COUNT, TILE, TILE_BYTES, buildRaw, candidates, indexBlockPictures } from './texcore.js';
+import { buildPak, wantedPictures } from './pakcore.js?v=1.4';
+import { buildHud } from './hudcore.js?v=1.4';
 
 const MAX_PICTURE = 8 * 1024 * 1024;
 const MAX_SIDE = 4096;
@@ -12,7 +14,6 @@ async function inflateRaw(bytes) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-// Lists a zip without unpacking it. Returns path -> reader for that file.
 function openZip(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let end = -1;
@@ -97,13 +98,59 @@ function drawPreview(raw) {
   context.putImageData(image, 0, 0);
 }
 
+function indexPictures(paths) {
+  const out = new Map();
+  for (const path of [...paths].sort((a, b) => a.length - b.length)) {
+    const clean = path.replace(/\\/g, '/');
+    const match = /(?:^|\/)textures\/(.+)\.png$/i.exec(clean);
+    const space = /(?:^|\/)assets\/([^/]+)\//i.exec(clean);
+    if (!match || (space && space[1].toLowerCase() !== 'minecraft')) continue;
+    const key = match[1].toLowerCase();
+    if (!out.has(key)) out.set(key, path);
+  }
+  return out;
+}
+
+function drawItems(sheet) {
+  const canvas = $('tex-items');
+  canvas.width = sheet.w;
+  canvas.height = sheet.h;
+  canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(sheet.rgba), sheet.w, sheet.h), 0, 0);
+}
+
+function drawHud(pictures) {
+  const canvas = $('tex-hud');
+  canvas.width = 512;
+  const places = [];
+  let x = 4, y = 4, row = 0;
+  for (const { image } of pictures) {
+    const scale = image.w <= 48 ? 2 : 1;
+    const w = image.w * scale, h = image.h * scale;
+    if (x + w > canvas.width - 4) { x = 4; y += row + 4; row = 0; }
+    places.push([image, x, y, w, h]);
+    x += w + 4;
+    row = Math.max(row, h);
+  }
+  canvas.height = y + row + 4;
+  const context = canvas.getContext('2d');
+  context.imageSmoothingEnabled = false;
+  for (const [image, px, py, w, h] of places) {
+    const small = document.createElement('canvas');
+    small.width = image.w;
+    small.height = image.h;
+    small.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(image.rgba), image.w, image.h), 0, 0);
+    context.drawImage(small, px, py, w, h);
+  }
+}
+
 async function convert(name, paths, read) {
   setStatus(`Reading ${name}…`);
   $('tex-result').hidden = true;
   output = null;
   const index = indexBlockPictures(paths);
-  if (!index.size) {
-    throw new Error('No block pictures found. A texture pack keeps them in assets/minecraft/textures/block (or textures/blocks in older packs).');
+  const all = indexPictures(paths);
+  if (!all.size) {
+    throw new Error('No pictures found. A Java texture pack keeps them in assets/minecraft/textures.');
   }
 
   const wanted = new Set();
@@ -112,24 +159,33 @@ async function convert(name, paths, read) {
       if (entry) for (const option of candidates(entry)) if (index.has(option)) wanted.add(option);
     }
   }
-  const pictures = new Map();
+  const others = wantedPictures([...all.keys()]);
+  const total = wanted.size + others.length;
   let done = 0;
-  for (const picture of wanted) {
-    setStatus(`Converting ${name}… ${++done} / ${wanted.size}`);
+  const load = async (into, key, path) => {
+    setStatus(`Converting ${name}… ${++done} / ${total}`);
     try {
-      const decoded = await decode(await read(index.get(picture)));
-      if (decoded) pictures.set(picture, decoded);
+      const decoded = await decode(await read(path));
+      if (decoded) into.set(key, decoded);
     } catch {
-      // A picture that will not open is treated as missing.
     }
     if (done % 25 === 0) await new Promise((resolve) => setTimeout(resolve));
-  }
+  };
+  const pictures = new Map();
+  for (const picture of wanted) await load(pictures, picture, index.get(picture));
+  const entities = new Map();
+  for (const key of others) await load(entities, key, all.get(key));
 
+  setStatus(`Building ${name}…`);
+  await new Promise((resolve) => setTimeout(resolve, 30));
   const result = buildRaw((n) => pictures.get(n) || null);
-  if (!result.replaced) throw new Error('None of this pack\'s pictures matched the console\'s blocks.');
-  output = result.raw;
+  const oldPack = [...all.keys()].some((k) => k.startsWith('blocks/') || k.startsWith('items/'));
+  const pak = buildPak((path) => entities.get(path) || null, oldPack);
+  const hud = buildHud((path) => entities.get(path) || null);
+  if (!result.replaced && !pak.pak && !hud.hud) throw new Error('None of this pack\'s pictures matched anything on the console.');
+  output = { raw: result.raw, pak: pak.pak, hud: hud.hud };
 
-  const side = Math.max(...[...pictures.values()].map((p) => p.w));
+  const side = Math.max(...[...pictures.values(), ...entities.values()].map((p) => Math.min(p.w, p.h)));
   $('tex-name').textContent = name;
   $('tex-pack-name').value = packName(name);
   $('tex-stat-done').textContent = `${result.replaced} of ${result.named}`;
@@ -138,6 +194,16 @@ async function convert(name, paths, read) {
   $('tex-missing').replaceChildren(...result.missing.map((m) => Object.assign(document.createElement('li'), { textContent: m })));
   $('tex-missing-box').hidden = !result.missing.length;
   drawPreview(result.raw);
+  $('tex-stat-mobs').textContent = String(pak.textures);
+  $('tex-stat-items').textContent = String(pak.items);
+  $('tex-mobs').replaceChildren(...pak.names.filter((n) => n !== 'items')
+    .map((n) => Object.assign(document.createElement('li'), { textContent: n })));
+  $('tex-mobs-box').hidden = !pak.textures;
+  $('tex-items-box').hidden = !pak.sheet;
+  if (pak.sheet) drawItems(pak.sheet);
+  $('tex-stat-hud').textContent = String(hud.count);
+  $('tex-hud-box').hidden = !hud.hud;
+  if (hud.hud) drawHud(hud.pictures);
   $('tex-result').hidden = false;
   setStatus('');
 }
@@ -183,42 +249,46 @@ async function deflateRaw(bytes) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-// A zip holding one file, so the pack's folder comes out of the archive with the right name.
-export async function makeZip(path, data) {
-  const name = new TextEncoder().encode(path);
-  const packed = await deflateRaw(data);
-  const crc = crc32(data);
-  const local = 30 + name.length;
-  const central = 46 + name.length;
-  const out = new Uint8Array(local + packed.length + central + 22);
+export async function makeZip(files) {
+  const entries = [];
+  for (const [path, data] of files) {
+    entries.push({ name: new TextEncoder().encode(path), data, packed: await deflateRaw(data), crc: crc32(data) });
+  }
+  const localSize = entries.reduce((n, e) => n + 30 + e.name.length + e.packed.length, 0);
+  const centralSize = entries.reduce((n, e) => n + 46 + e.name.length, 0);
+  const out = new Uint8Array(localSize + centralSize + 22);
   const view = new DataView(out.buffer);
-  view.setUint32(0, 0x04034b50, true);
-  view.setUint16(4, 20, true);
-  view.setUint16(8, 8, true);
-  view.setUint16(12, 33, true);
-  view.setUint32(14, crc, true);
-  view.setUint32(18, packed.length, true);
-  view.setUint32(22, data.length, true);
-  view.setUint16(26, name.length, true);
-  out.set(name, 30);
-  out.set(packed, local);
-  const c = local + packed.length;
-  view.setUint32(c, 0x02014b50, true);
-  view.setUint16(c + 4, 20, true);
-  view.setUint16(c + 6, 20, true);
-  view.setUint16(c + 10, 8, true);
-  view.setUint16(c + 14, 33, true);
-  view.setUint32(c + 16, crc, true);
-  view.setUint32(c + 20, packed.length, true);
-  view.setUint32(c + 24, data.length, true);
-  view.setUint16(c + 28, name.length, true);
-  out.set(name, c + 46);
-  const e = c + central;
-  view.setUint32(e, 0x06054b50, true);
-  view.setUint16(e + 8, 1, true);
-  view.setUint16(e + 10, 1, true);
-  view.setUint32(e + 12, central, true);
-  view.setUint32(e + 16, c, true);
+  const common = (at, e) => {
+    view.setUint16(at, 20, true);
+    view.setUint16(at + 4, 8, true);
+    view.setUint16(at + 8, 33, true);
+    view.setUint32(at + 10, e.crc, true);
+    view.setUint32(at + 14, e.packed.length, true);
+    view.setUint32(at + 18, e.data.length, true);
+    view.setUint16(at + 22, e.name.length, true);
+  };
+  let at = 0;
+  for (const e of entries) {
+    e.offset = at;
+    view.setUint32(at, 0x04034b50, true);
+    common(at + 4, e);
+    out.set(e.name, at + 30);
+    out.set(e.packed, at + 30 + e.name.length);
+    at += 30 + e.name.length + e.packed.length;
+  }
+  for (const e of entries) {
+    view.setUint32(at, 0x02014b50, true);
+    view.setUint16(at + 4, 20, true);
+    common(at + 6, e);
+    view.setUint32(at + 42, e.offset, true);
+    out.set(e.name, at + 46);
+    at += 46 + e.name.length;
+  }
+  view.setUint32(at, 0x06054b50, true);
+  view.setUint16(at + 8, entries.length, true);
+  view.setUint16(at + 10, entries.length, true);
+  view.setUint32(at + 12, centralSize, true);
+  view.setUint32(at + 16, localSize, true);
   return out;
 }
 
@@ -235,7 +305,10 @@ async function download(event) {
     return;
   }
   setStatus('');
-  const zip = await makeZip(`${name}/Blocks.raw`, output);
+  const files = [[`${name}/Blocks.raw`, output.raw]];
+  if (output.pak) files.push([`${name}/Entities.pak`, output.pak]);
+  if (output.hud) files.push([`${name}/HUD.bin`, output.hud]);
+  const zip = await makeZip(files);
   const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
   const link = document.createElement('a');
   link.href = url;

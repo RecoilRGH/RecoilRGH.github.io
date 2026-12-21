@@ -6,7 +6,7 @@
   <title>PrizmMC Porter</title>
   <meta name="description" content="Convert Java Edition schematics into builds the PrizmMC menu can place on Minecraft Xbox 360 Edition.">
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=1.4"></script>
 </head>
 <body>
   <header class="top">
@@ -112,13 +112,14 @@
       <label class="drop" id="tex-drop">
         <input type="file" id="tex-file" accept=".zip,.jar">
         <span class="drop-title">Drop a Java texture pack .zip here or click to choose one</span>
-        <span class="drop-sub">Any pack with a textures/block folder, from the newest versions back to the oldest</span>
+        <span class="drop-sub">Any Java resource pack, from the newest versions back to the oldest</span>
       </label>
       <p class="hint">Unzipped? <label class="link"><input type="file" id="tex-folder" webkitdirectory hidden>Choose the pack's folder</label> instead.</p>
       <ul class="limits">
-        <li><strong>Block textures</strong> only: the world's blocks, plants and crops</li>
-        <li>Every picture is shrunk or stretched to <strong>32 &times; 32</strong>, so 16x to 128x packs all work</li>
-        <li>Mobs, items, the HUD and menus are <strong>not</strong> ported by this page</li>
+        <li><strong>Blocks, mobs, animals and items:</strong> the world's blocks, creatures, chests, boats, paintings and inventory pictures</li>
+        <li>Pictures are resized to <strong>twice the console's size</strong>, so 16x to 128x packs all work</li>
+        <li><strong>HUD and armor:</strong> hearts, food, armor bar, hotbar, XP bar, bubbles and worn armor</li>
+        <li>Menu screens are <strong>not</strong> ported by this page</li>
       </ul>
       <p class="hint">The file never leaves your computer. All the work happens in this page. Only use packs you have the right to use, and do not share files made from other people's work.</p>
       <p class="status" id="tex-status" hidden></p>
@@ -127,11 +128,14 @@
     <section class="card" id="tex-result" hidden>
       <div class="result-head">
         <h2 id="tex-name"></h2>
-        <span class="tag">Blocks.raw</span>
+        <span class="tag">Xbox 360 pack</span>
       </div>
 
       <div class="stats">
         <div><span class="stat-label">Blocks ported</span><span class="stat" id="tex-stat-done"></span></div>
+        <div><span class="stat-label">Mob and entity sheets</span><span class="stat" id="tex-stat-mobs"></span></div>
+        <div><span class="stat-label">Items ported</span><span class="stat" id="tex-stat-items"></span></div>
+        <div><span class="stat-label">HUD and armor</span><span class="stat" id="tex-stat-hud"></span></div>
         <div><span class="stat-label">Pack picture size</span><span class="stat" id="tex-stat-size"></span></div>
         <div><span class="stat-label">Left as the game's</span><span class="stat" id="tex-stat-missing"></span></div>
       </div>
@@ -140,6 +144,21 @@
         <canvas id="tex-canvas" class="tex-sheet"></canvas>
         <figcaption>What the console will draw. Dark squares keep the game's own picture.</figcaption>
       </figure>
+
+      <figure class="preview" id="tex-items-box" hidden>
+        <canvas id="tex-items" class="tex-sheet"></canvas>
+        <figcaption>The item pictures. Gaps keep the game's own.</figcaption>
+      </figure>
+
+      <figure class="preview" id="tex-hud-box" hidden>
+        <canvas id="tex-hud" class="tex-sheet"></canvas>
+        <figcaption>HUD and worn armor pictures.</figcaption>
+      </figure>
+
+      <details id="tex-mobs-box" hidden>
+        <summary>Mobs, animals and entities ported</summary>
+        <ul class="missing" id="tex-mobs"></ul>
+      </details>
 
       <details id="tex-missing-box" hidden>
         <summary>Blocks this pack has no picture for</summary>
